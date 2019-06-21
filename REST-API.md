@@ -27,10 +27,10 @@ Request an authentication code
 #### Success
 ``` js
 {
-	status: 201,
-	data: {
-		authorization_code: [string]
-	}
+    status: 201,
+    data: {
+        authorization_code: [string]
+    }
 }
 ```
 
@@ -43,7 +43,7 @@ Status codes:
 
 ``` js
 {
-	status: [status code]
+    status: [status code]
 }
 ```
 
@@ -69,18 +69,18 @@ Generate and revoke access and refresh tokens and refresh access tokens
 POST:
 ``` js
 {
-	status: 201,
-	data: {
-		access_token: [string],
-		refresh_token: [string]
-	}
+    status: 201,
+    data: {
+        access_token: [string],
+    refresh_token: [string]
+    }
 }
 ```
 
 DELETE:
 ``` js
 {
-	status: 200
+    status: 200
 }
 ```
 
@@ -92,7 +92,7 @@ Status codes:
 - 500: Server error
 ``` js
 {
-	status: [status code]
+    status: [status code]
 }
 ```
 
@@ -116,24 +116,24 @@ Basic Auth: client_id, client_secret
 Active token:
 ``` js
 {
-	status: 200,
-	data: {
-		active: true,
-		user_id: [string],
-		username: [string],
-		email: [string],
-		permissions: [array]
-	}
+    status: 200,
+    data: {
+        active: true,
+        user_id: [string],
+        username: [string],
+        email: [string],
+        permissions: [array]
+    }
 }
 ```
 
 Inactive token:
 ``` js
 {
-	status: 200,
-	data: {
-		active: false
-	}
+    status: 200,
+    data: {
+        active: false
+    }
 }
 ```
 
@@ -144,7 +144,7 @@ Status codes:
 - 500: Server error
 ``` js
 {
-	status: [status code]
+    status: [status code]
 }
 ```
 
@@ -172,16 +172,16 @@ Create, modify and delete users
 #### Success
 POST:
 ``` js
-	status: 201,
-	data: {
-		user_id: [string]
-	}
+    status: 201,
+    data: {
+        user_id: [string]
+    }
 ```
 
 DELETE:
 ``` js
 {
-	status: 200
+    status: 200
 }
 ```
 
@@ -193,7 +193,7 @@ Status codes:
 - 500: Server error
 ``` js
 {
-	status: [status code]
+    status: [status code]
 }
 ```
 
@@ -221,18 +221,18 @@ Basic auth: user_id, password (Maybe change to dashboard access_token in the fut
 POST:
 ``` js
 {
-	status: 201,
-	data: {
-		client_id: [string],
-		client_secret: [string]
-	}
+    status: 201,
+    data: {
+        client_id: [string],
+        client_secret: [string]
+    }
 }
 ```
 
 DELETE:
 ``` js
 {
-	status: 200
+    status: 200
 }
 ```
 
@@ -244,7 +244,7 @@ Status codes:
 - 500: Server error
 ``` js
 {
-	status: [status code]
+    status: [status code]
 }
 ```
 
@@ -267,4 +267,44 @@ TODO
 TODO
 
 ## /api/permission
-TODO
+
+### Description
+Manage client-specific permissions of users. The Dashboard admin can manage all permissions, the client's admins can only manage permissions on their clients.
+
+### Methods
+- GET: get all permissions of a user (only the user itself or admin)
+- POST: add permission (admin only)
+- DELETE: remove permission (only the user itself or admin)
+
+### Authorization
+access token of the Dashboard client
+
+### Arguments
+- user_id: defaults to requester's user_id on GET and DELETE (GET optional, POST, DELETE optional)
+- client_id (GET optional, POST, DELETE)
+- permission (POST, DELETE)
+
+### Response
+
+#### Success
+Status codes:
+
+- 200 (GET, DELETE)
+- 201 (POST)
+``` js
+{
+    status: [status code]
+}
+```
+
+#### Error
+Status codes:
+
+- 400: missing arguments
+- 403: invalid access_token or insufficient permissions
+- 500: Server error
+``` js
+{
+    status: [status code]
+}
+```
