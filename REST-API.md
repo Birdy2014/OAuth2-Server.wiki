@@ -56,14 +56,12 @@ Generate and revoke access and refresh tokens and refresh access tokens
 - POST
 - DELETE
 
-### Authorization
-Basic Auth: client_id, client_secret
-
 ### Arguments
 - grant_type: "authorization_code" to generate access and refresh tokens; "refresh_token" to refresh access token (POST)
 - authorization_code: if grant_type is authorization_code (POST)
 - refresh_token: if grant_type is "refresh_token" (POST) or to revoke the refresh token (DELETE)
 - access_token: to revoke the access token (DELETE)
+- client_id
 
 ### Response
 
