@@ -155,8 +155,11 @@ Create, modify and delete users
 
 ### Methods
 - POST (Create user)
-- PUT (Modify username, email or password) (**Not implemented**)
+- PUT (Modify username, email or password)
 - DELETE (Delete user)
+
+### Authorization
+- access_token of the Dashboard
 
 ### Arguments
 - email: (POST, PUT)
