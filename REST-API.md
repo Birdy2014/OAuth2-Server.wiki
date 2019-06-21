@@ -25,7 +25,7 @@ Request an authentication code
 ### Response
 
 #### Success
-``` json
+``` js
 {
 	status: 201,
 	data: {
@@ -41,7 +41,7 @@ Status codes:
 - 403: Invalid login, password, client_uri or redirect_uri
 - 500: Server error
 
-``` json
+``` js
 {
 	status: [status code]
 }
@@ -67,7 +67,7 @@ Generate and revoke access and refresh tokens and refresh access tokens
 
 #### Success
 POST:
-``` json
+``` js
 {
 	status: 201,
 	data: {
@@ -78,7 +78,7 @@ POST:
 ```
 
 DELETE:
-``` json
+``` js
 {
 	status: 200
 }
@@ -90,7 +90,7 @@ Status codes:
 - 401: Invalid authorization_code, refresh_token or access_token
 - 400: Invalid grant_type
 - 500: Server error
-``` json
+``` js
 {
 	status: [status code]
 }
@@ -114,7 +114,7 @@ Basic Auth: client_id, client_secret
 
 #### Success
 Active token:
-``` json
+``` js
 {
 	status: 200,
 	data: {
@@ -128,7 +128,7 @@ Active token:
 ```
 
 Inactive token:
-``` json
+``` js
 {
 	status: 200,
 	data: {
@@ -142,7 +142,7 @@ Status codes:
 
 - 401: Invalid client_id or client_secret
 - 500: Server error
-``` json
+``` js
 {
 	status: [status code]
 }
@@ -168,7 +168,7 @@ Create, modify and delete users
 
 #### Success
 POST:
-``` json
+``` js
 	status: 201,
 	data: {
 		user_id: [string]
@@ -176,7 +176,7 @@ POST:
 ```
 
 DELETE:
-``` json
+``` js
 {
 	status: 200
 }
@@ -188,7 +188,7 @@ Status codes:
 - 409: email already exists
 - 400: Invalid email
 - 500: Server error
-``` json
+``` js
 {
 	status: [status code]
 }
@@ -216,7 +216,7 @@ Basic auth: user_id, password (Maybe change to dashboard access_token in the fut
 
 #### Success
 POST:
-``` json
+``` js
 {
 	status: 201,
 	data: {
@@ -227,7 +227,7 @@ POST:
 ```
 
 DELETE:
-``` json
+``` js
 {
 	status: 200
 }
@@ -239,7 +239,7 @@ Status codes:
 - 403: Invalid authorization
 - 409: Client with the same name already exists
 - 500: Server error
-``` json
+``` js
 {
 	status: [status code]
 }
