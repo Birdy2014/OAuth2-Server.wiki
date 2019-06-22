@@ -38,6 +38,7 @@ Request an authentication code
 
 Status codes:
 
+- 400: missing arguments
 - 403: Invalid login, password, client_uri or redirect_uri
 - 500: Server error
 
@@ -72,7 +73,8 @@ POST:
     status: 201,
     data: {
         access_token: [string],
-    refresh_token: [string]
+        refresh_token: [string],
+        expires: [unix timestamp]
     }
 }
 ```
@@ -88,7 +90,7 @@ DELETE:
 Status codes:
 
 - 401: Invalid authorization_code, refresh_token or access_token
-- 400: Invalid grant_type
+- 400: Invalid grant_type or missing arguments
 - 500: Server error
 ``` js
 {
@@ -140,6 +142,7 @@ Inactive token:
 #### Error
 Status codes:
 
+- 400: missing arguments
 - 401: Invalid client_id or client_secret
 - 500: Server error
 ``` js
@@ -172,10 +175,12 @@ Create, modify and delete users
 #### Success
 POST:
 ``` js
+{
     status: 201,
     data: {
         user_id: [string]
     }
+}
 ```
 
 DELETE:
@@ -189,7 +194,7 @@ DELETE:
 Status codes:
 
 - 409: email already exists
-- 400: Invalid email
+- 400: Invalid email or missing arguments
 - 500: Server error
 ``` js
 {
@@ -239,6 +244,7 @@ DELETE:
 #### Error
 Status codes:
 
+- 400: missing arguments
 - 403: Invalid authorization
 - 409: Client with the same name already exists
 - 500: Server error
@@ -251,20 +257,32 @@ Status codes:
 ## /api/client/uri
 
 ### Description
-Add and remove possible redirect uris of a client
+Add and remove possible redirect uris of a client. You have to be the Dashboard admin or the admin of the client you want to add/remove the uri.
 
 ### Methods
-- POST: Add redirect_uri (**Not implemented**)
-- DELETE: remove redirect_uri (**Not implemented**)
+- POST: Add redirect_uri
+- DELETE: remove redirect_uri
 
 ### Authorization
-TODO
+access_token of the Dashboard
 
 ### Arguments
-TODO
+- client_id: id of the client where the redirect uri should be added/deleted
+- redirect_uri
 
 ### Response
-TODO
+Status codes:
+
+- 201: redirect_uri added
+- 200: redirect_uri removed
+- 400: missing arguments
+- 403: invalid access_token or insufficient permissions
+- 500: Server error
+``` js
+{
+    status: [status code]
+}
+```
 
 ## /api/permission
 
