@@ -7,6 +7,7 @@
 - [/api/client](#apiclient)
 - [/api/client/uri](#apiclienturi)
 - [/api/permission](#apipermission)
+- [/api/verification](#apiverification)
 
 ## /api/authorize
 
@@ -25,11 +26,11 @@ Request an authentication code
 ### Response
 
 #### Success
-``` js
+``` json
 {
-    status: 201,
-    data: {
-        authorization_code: [string]
+    "status": 201,
+    "data": {
+        "authorization_code": "OmonJeCL20malQMf3DsQxBbg2HolKD"
     }
 }
 ```
@@ -38,15 +39,10 @@ Request an authentication code
 
 Status codes:
 
-- 400: missing arguments
-- 403: Invalid login, password, client_uri or redirect_uri
-- 500: Server error
-
-``` js
-{
-    status: [status code]
-}
-```
+- 400: Invalid arguments
+- 400: Email not verified
+- 403: Invalid user credentials
+- 500: Internal Server Error
 
 ## /api/token
 
@@ -68,40 +64,37 @@ Generate and revoke access and refresh tokens and refresh access tokens
 
 #### Success
 POST:
-``` js
+``` json
 {
-    status: 201,
-    data: {
-        access_token: [string],
-        refresh_token: [string],
-        expires: [unix timestamp]
+    "status": 201,
+    "data": {
+        "access_token": "W360IVJ34ZuqyAmytTfP0XAv0UaggCx872p126wg",
+        "refresh_token": "pwfkk3R8JVZnT5PcBkwIBcrMTgMj4kkf5lpwKmvm",
+        "expires": 1569848283
     }
 }
 ```
 
 DELETE:
-``` js
+``` json
 {
-    status: 200
+    "status": 200
 }
 ```
 
 #### Error
 Status codes:
 
-- 401: Invalid authorization_code, refresh_token or access_token
-- 400: Invalid grant_type or missing arguments
-- 500: Server error
-``` js
-{
-    status: [status code]
-}
-```
+- 400: Invalid arguments
+- 403: Invalid authorization_code
+- 403: Invalid refresh_token
+- 403: Invalid access_token
+- 500: Internal Server Error
 
 ## /api/token_info
 
 ### Description
-Get information about the access_token and the user. Used by the ressource server
+Get information about the access_token and the user. Used by the resource server
 
 ### Methods
 - POST
@@ -116,25 +109,27 @@ Basic Auth: client_id, client_secret
 
 #### Success
 Active token:
-``` js
+``` json
 {
-    status: 200,
-    data: {
-        active: true,
-        user_id: [string],
-        username: [string],
-        email: [string],
-        permissions: [array]
+    "status": 200,
+    "data": {
+        "active": true,
+        "user_id": "9e372bf4-a7b0-4f4d-9643-8286df5c6666",
+        "username": "Example",
+        "email": "user@example.com",
+        "verified": true,
+        "admin": false,
+        "permissions": []
     }
 }
 ```
 
 Inactive token:
-``` js
+``` json
 {
-    status: 200,
-    data: {
-        active: false
+    "status": 200,
+    "data": {
+        "active": false
     }
 }
 ```
@@ -142,14 +137,9 @@ Inactive token:
 #### Error
 Status codes:
 
-- 400: missing arguments
-- 401: Invalid client_id or client_secret
-- 500: Server error
-``` js
-{
-    status: [status code]
-}
-```
+- 400: Invalid arguments
+- 403: Invalid client credentials
+- 500: Internal Server Error
 
 ## /api/user
 
@@ -157,6 +147,7 @@ Status codes:
 Create, modify and delete users
 
 ### Methods
+- GET (Get all users, admin only)
 - POST (Create user)
 - PUT (Modify username, email or password)
 - DELETE (Delete user)
@@ -165,7 +156,7 @@ Create, modify and delete users
 - access_token of the Dashboard
 
 ### Arguments
-- email: (POST, PUT)
+- email (POST, PUT)
 - username (POST, PUT)
 - user_id (PUT, DELETE)
 - password (POST, PUT, DELETE)
@@ -174,33 +165,30 @@ Create, modify and delete users
 
 #### Success
 POST:
-``` js
+``` json
 {
-    status: 201,
-    data: {
-        user_id: [string]
+    "status": 201,
+    "data": {
+        "user_id": "c84f1d1a-bda5-4b5e-afae-04053b48b125"
     }
 }
 ```
 
 DELETE:
-``` js
+``` json
 {
-    status: 200
+    "status": 200
 }
 ```
 
 #### Error
 Status codes:
 
-- 409: email already exists
-- 400: Invalid email or missing arguments
-- 500: Server error
-``` js
-{
-    status: [status code]
-}
-```
+- 400: Invalid arguments
+- 403: Invalid access_token
+- 403: Insufficient permissions
+- 409: User already exists
+- 500: Internal Server error
 
 ## /api/client
 
@@ -208,12 +196,13 @@ Status codes:
 Create, modify and delete clients
 
 ### Methods
-- POST (Create client)
-- PUT (Modify client) (**Not implemented**)
-- DELETE (Delete client)
+- GET: Get all clients (admin only)
+- POST: Create client
+- PUT: Modify client (**Not implemented**)
+- DELETE
 
 ### Authorization
-Basic auth: user_id, password (Maybe change to dashboard access_token in the future)
+- access_token of the Dashboard
 
 ### Arguments
 - name (POST, PUT)
@@ -224,35 +213,31 @@ Basic auth: user_id, password (Maybe change to dashboard access_token in the fut
 
 #### Success
 POST:
-``` js
+``` json
 {
-    status: 201,
-    data: {
-        client_id: [string],
-        client_secret: [string]
+    "status": 201,
+    "data": {
+        "client_id": "002bc44f-7e68-4796-963c-8104302bd07c",
+        "client_secret": "m6mGtTQwZizq"
     }
 }
 ```
 
 DELETE:
-``` js
+``` json
 {
-    status: 200
+    "status": 200
 }
 ```
 
 #### Error
 Status codes:
 
-- 400: missing arguments
-- 403: Invalid authorization
-- 409: Client with the same name already exists
-- 500: Server error
-``` js
-{
-    status: [status code]
-}
-```
+- 400: Invalid arguments
+- 403: Invalid access_token
+- 403: Insufficient permissions
+- 409: Client already exists
+- 500: Internal Server Error
 
 ## /api/client/uri
 
@@ -260,11 +245,11 @@ Status codes:
 Add and remove possible redirect uris of a client. You have to be the Dashboard admin or the admin of the client you want to add/remove the uri.
 
 ### Methods
-- POST: Add redirect_uri
-- DELETE: remove redirect_uri
+- POST
+- DELETE
 
 ### Authorization
-access_token of the Dashboard
+- access_token of the Dashboard
 
 ### Arguments
 - client_id: id of the client where the redirect uri should be added/deleted
@@ -275,14 +260,10 @@ Status codes:
 
 - 201: redirect_uri added
 - 200: redirect_uri removed
-- 400: missing arguments
-- 403: invalid access_token or insufficient permissions
-- 500: Server error
-``` js
-{
-    status: [status code]
-}
-```
+- 400: Invalid arguments
+- 403: Invalid access_token
+- 403: Insufficient permissions
+- 500: Internal Server Error
 
 ## /api/permission
 
@@ -291,11 +272,11 @@ Manage client-specific permissions of users. The Dashboard admin can manage all 
 
 ### Methods
 - GET: get all permissions of a user (only the user itself or admin)
-- POST: add permission (admin only)
-- DELETE: remove permission (only the user itself or admin)
+- POST (admin only)
+- DELETE (only the user itself or admin)
 
 ### Authorization
-access token of the Dashboard client
+- access token of the Dashboard client
 
 ### Arguments
 - user_id: defaults to requester's user_id on GET and DELETE (GET optional, POST, DELETE optional)
@@ -305,24 +286,66 @@ access token of the Dashboard client
 ### Response
 
 #### Success
-Status codes:
+GET, DELETE:
 
-- 200 (GET, DELETE)
-- 201 (POST)
-``` js
+``` json
 {
-    status: [status code]
+    "status": 200
+}
+```
+
+POST:
+
+``` json
+{
+    "status": 201
 }
 ```
 
 #### Error
 Status codes:
 
-- 400: missing arguments
-- 403: invalid access_token or insufficient permissions
-- 500: Server error
-``` js
+- 400: Invalid arguments
+- 403: Invalid access_token
+- 403: Insufficient permissions
+- 500: Internal Server Error
+
+## /api/verification
+
+### Description
+
+### Methods
+- POST
+- PUT (password reset)
+
+### Arguments
+- verification_code: POST
+- login: PUT
+
+### Response
+
+#### Success
+POST:
+
+``` json
 {
-    status: [status code]
+    "status": 200,
+    "data": {
+        "email": "user@example.com"
+    }
 }
 ```
+
+PUT:
+
+``` json
+{
+    "status": 200
+}
+```
+
+#### Error
+Status codes:
+
+- 400: Invalid arguments
+- 500: Internal Server Error
